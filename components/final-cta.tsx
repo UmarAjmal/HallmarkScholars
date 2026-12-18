@@ -8,7 +8,7 @@ export function FinalCta() {
   const { t } = useLanguage();
 
   return (
-    <section aria-labelledby="final-cta-heading" className="relative bg-primary pt-16 text-on-primary md:pt-section">
+    <section aria-labelledby="final-cta-heading" className="relative bg-primary px-0 pt-12 text-on-primary md:pt-section">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-gutter-md text-center sm:px-page-margin">
         <h2
           id="final-cta-heading"
@@ -17,7 +17,13 @@ export function FinalCta() {
           {t.finalCta.heading}
         </h2>
         <p className="max-w-prose font-body text-body-lg text-pretty text-on-primary/90">{t.finalCta.sub}</p>
-        <ContactActions variant="onPrimary" whatsappVariant="primary" className="justify-center" />
+        <ContactActions
+          variant="onPrimary"
+          whatsappVariant="primary"
+          className="w-full flex-col items-stretch sm:w-auto sm:flex-row sm:justify-center"
+          bookClassName="w-full sm:w-auto"
+          whatsappClassName="w-full sm:w-auto"
+        />
       </div>
       <SectionWave className="mt-12 text-surface-subtle md:mt-16" flip />
     </section>

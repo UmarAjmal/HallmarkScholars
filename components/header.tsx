@@ -27,9 +27,9 @@ export function Header() {
 
   return (
     <header className="pointer-events-none sticky top-0 z-50 w-full">
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3 pt-3 pb-1 sm:px-6 sm:pt-4">
-        <FloatingIsland className="pointer-events-auto">
-          <div className="flex h-12 items-center justify-between gap-2 px-3 sm:h-14 sm:gap-gutter-lg sm:px-5">
+      <div className="mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-2 px-3 pt-2 pb-1 sm:px-6 sm:pt-4">
+        <FloatingIsland className="pointer-events-auto w-full md:w-auto">
+          <div className="flex h-12 min-w-0 items-center justify-between gap-2 px-2.5 sm:h-14 sm:gap-gutter-lg sm:px-5">
             <Brand href="/" island />
 
             <nav
@@ -63,7 +63,7 @@ export function Header() {
 
               <ContactActions
                 variant="compact"
-                className="hidden gap-1.5 sm:flex"
+                className="hidden gap-1.5 md:flex"
                 bookClassName="!rounded-full"
                 whatsappClassName="!rounded-full"
               />

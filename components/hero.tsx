@@ -18,34 +18,34 @@ export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative bg-surface pt-16 md:pt-section">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-gutter-md sm:px-page-margin lg:grid-cols-12 lg:gap-gutter-xl">
-        <div className="flex flex-col items-start gap-gutter-lg lg:col-span-7">
+    <section className="relative bg-surface pt-8 md:pt-16 lg:pt-section">
+      <div className="mx-auto grid max-w-7xl min-w-0 grid-cols-1 items-center gap-8 px-gutter-md sm:gap-12 sm:px-page-margin lg:grid-cols-12 lg:gap-gutter-xl">
+        <div className="flex min-w-0 flex-col items-stretch gap-gutter-lg sm:items-start lg:col-span-7">
           <h1 className="font-display text-display-lg-mobile text-balance text-on-surface md:text-display-lg">
             {t.hero.headline}
           </h1>
 
-          <p className="max-w-prose font-body text-body-lg text-pretty text-on-surface-secondary">
+          <p className="max-w-prose font-body text-body-md text-pretty text-on-surface-secondary sm:text-body-lg">
             {t.hero.sub}
           </p>
 
-          <div className="flex flex-wrap items-center gap-gutter-md pt-2">
+          <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-gutter-md">
             <Link
               href="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:w-auto"
             >
               <span className="font-label text-label-lg">{t.services.viewAll}</span>
             </Link>
             <a
               href="#how-it-works"
-              className="inline-flex items-center justify-center gap-2 rounded-md border border-outline bg-surface px-6 py-3.5 text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-outline bg-surface px-6 py-3.5 text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:w-auto"
             >
               <span className="font-label text-label-lg">{t.cta.seeHow}</span>
               <ArrowDown className="h-4 w-4 text-on-surface-secondary" strokeWidth={1.75} aria-hidden />
             </a>
           </div>
 
-          <div className="flex w-full flex-wrap items-center gap-x-6 gap-y-2 border-t border-outline-subtle pt-4 text-on-surface-secondary">
+          <div className="flex w-full flex-col gap-2 border-t border-outline-subtle pt-4 text-on-surface-secondary sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2">
             <span className="inline-flex items-center gap-2 font-label text-label-md text-on-surface-secondary">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-accent" strokeWidth={1.75} aria-hidden />
               {t.hero.trust.free}
@@ -64,7 +64,7 @@ export function Hero() {
         <div className="lg:col-span-5">
           <article
             aria-label={t.roadmap.title}
-            className="flex flex-col gap-5 rounded-lg border border-outline-subtle bg-surface p-6 shadow-md"
+            className="flex min-w-0 flex-col gap-5 rounded-lg border border-outline-subtle bg-surface p-4 shadow-md sm:p-6"
           >
             <header className="flex flex-col gap-1 border-b border-outline-subtle pb-4">
               <div className="flex items-center gap-2">
@@ -100,15 +100,13 @@ export function Hero() {
                       aria-hidden
                     />
                   )}
-                  <div className="flex flex-1 flex-col gap-0.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="font-label text-label-md text-on-surface"
-                      >
+                  <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                      <span className="min-w-0 font-label text-label-md text-on-surface">
                         {item.title}
                       </span>
                       {item.status === "active" ? (
-                        <span className="font-label text-label-sm text-primary">{t.roadmap.nextSession}</span>
+                        <span className="shrink-0 font-label text-label-sm text-primary">{t.roadmap.nextSession}</span>
                       ) : null}
                     </div>
                     <span className="font-body text-body-sm text-on-surface-secondary">{item.desc}</span>

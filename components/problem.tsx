@@ -24,6 +24,7 @@ export function Problem() {
   const mobileWaveRef = useRef<SVGPathElement>(null);
   const [activeStep, setActiveStep] = useState(-1);
   const [reduceMotion, setReduceMotion] = useState(false);
+  const [compactTimeline, setCompactTimeline] = useState(true);
   const [desktopLen, setDesktopLen] = useState(1600);
   const [mobileLen, setMobileLen] = useState(1600);
 
@@ -44,8 +45,16 @@ export function Problem() {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const apply = () => setCompactTimeline(!mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
   const syncStepFromScroll = useCallback(() => {
-    if (reduceMotion) return;
+    if (reduceMotion || compactTimeline) return;
     const track = scrollTrackRef.current;
     if (!track) return;
 
@@ -66,7 +75,7 @@ export function Problem() {
     const raw = ratio * stepCount - 0.02;
     const step = clamp(Math.floor(raw), 0, stepCount - 1);
     setActiveStep(step);
-  }, [reduceMotion, stepCount]);
+  }, [compactTimeline, reduceMotion, stepCount]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -81,7 +90,10 @@ export function Problem() {
   }, [stepCount]);
 
   useEffect(() => {
-    if (reduceMotion) return;
+    if (compactTimeline || reduceMotion) {
+      setActiveStep(stepCount - 1);
+      return;
+    }
     const onScroll = () => syncStepFromScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -90,14 +102,14 @@ export function Problem() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [reduceMotion, syncStepFromScroll]);
+  }, [compactTimeline, reduceMotion, stepCount, syncStepFromScroll]);
 
   const renderStep = (
     step: (typeof steps)[number],
     index: number,
     variant: "desktop" | "mobile",
   ) => {
-    if (index > activeStep) return null;
+    if (!compactTimeline && index > activeStep) return null;
 
     const entering = index === activeStep;
 
@@ -107,8 +119,8 @@ export function Problem() {
           <h3 className="font-label text-label-sm leading-snug text-on-surface">{step.title}</h3>
         </div>
       ) : (
-        <div className="flex items-center rounded-xl border border-outline-subtle bg-surface px-4 py-3.5 shadow-sm">
-          <h3 className="font-title text-title-md text-on-surface">{step.title}</h3>
+        <div className="flex min-w-0 items-center rounded-xl border border-outline-subtle bg-surface px-3 py-3 shadow-sm sm:px-4 sm:py-3.5">
+          <h3 className="font-title text-body-md text-on-surface sm:text-title-md">{step.title}</h3>
         </div>
       );
 
@@ -116,7 +128,7 @@ export function Problem() {
       <>
         <div
           className={`research-timeline-node flex h-11 w-11 items-center justify-center rounded-full border-2 border-primary bg-surface shadow-md shadow-primary/20 ${
-            variant === "mobile" ? "absolute -start-[3.35rem] top-1 h-10 w-10" : ""
+            variant === "mobile" ? "absolute -start-[3.1rem] top-1 h-9 w-9 sm:-start-[3.35rem] sm:h-10 sm:w-10" : ""
           } ${entering ? "research-timeline-node-enter" : ""} ${index === activeStep ? "research-timeline-node-active" : ""}`}
         >
           <span className="font-label text-label-sm text-primary">{step.phase}</span>
@@ -138,9 +150,9 @@ export function Problem() {
   return (
     <section
       aria-labelledby="problem-heading"
-      className="research-timeline relative bg-surface-subtle"
+      className="research-timeline relative overflow-x-clip bg-surface-subtle"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-gutter-md pb-10 pt-16 sm:px-page-margin md:pt-section">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-gutter-md pb-8 pt-12 sm:gap-8 sm:px-page-margin sm:pb-10 sm:pt-16 md:pt-section">
         <div className="flex max-w-2xl flex-col gap-3">
           <h2
             id="problem-heading"
@@ -154,16 +166,27 @@ export function Problem() {
 
       <div
         ref={scrollTrackRef}
-        style={{ minHeight: reduceMotion ? undefined : `${stepCount * VH_PER_STEP + 42}vh` }}
+        style={{
+          minHeight:
+            compactTimeline || reduceMotion ? undefined : `${stepCount * VH_PER_STEP + 42}vh`,
+        }}
         className="relative"
       >
-        <div className="sticky top-28 z-10 bg-surface-subtle pb-6 pt-4">
+        <div
+          className={
+            compactTimeline
+              ? "relative bg-surface-subtle pb-6"
+              : "sticky top-24 z-10 bg-surface-subtle pb-6 pt-4 md:top-28"
+          }
+        >
           <div className="mx-auto max-w-7xl px-gutter-md sm:px-page-margin">
             <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <p className="font-label text-label-md uppercase tracking-widest text-primary">
                 {t.problem.timelineLabel}
               </p>
-              <p className="max-w-md font-body text-body-sm text-on-surface-secondary">{t.problem.scrollHint}</p>
+              {compactTimeline ? null : (
+                <p className="max-w-md font-body text-body-sm text-on-surface-secondary">{t.problem.scrollHint}</p>
+              )}
             </div>
 
             <div className="relative hidden lg:block">
@@ -227,10 +250,10 @@ export function Problem() {
               </ol>
             </div>
 
-            <div className="relative lg:hidden">
+            <div className="relative min-w-0 overflow-x-clip lg:hidden">
               <svg
-                className="pointer-events-none absolute start-3 top-0 w-20 overflow-visible"
-                style={{ height: `${Math.max(14, (activeStep + 2) * 6.5)}rem` }}
+                className="pointer-events-none absolute start-2 top-0 w-16 overflow-visible sm:start-3 sm:w-20"
+                style={{ height: `${Math.max(14, stepCount * 5.6)}rem` }}
                 viewBox="0 0 80 980"
                 preserveAspectRatio="none"
                 aria-hidden
@@ -264,7 +287,7 @@ export function Problem() {
                 />
               </svg>
 
-              <ol className="relative flex flex-col gap-10 ps-16">
+              <ol className="relative flex flex-col gap-5 ps-14 sm:gap-10 sm:ps-16">
                 {steps.map((step, index) => (
                   <li key={step.phase} className="relative">
                     {renderStep(step, index, "mobile")}
@@ -273,12 +296,14 @@ export function Problem() {
               </ol>
             </div>
 
-            <p
-              className="mt-6 text-center font-label text-label-sm text-on-surface-secondary"
-              aria-live="polite"
-            >
-              {activeStep >= 0 ? `${activeStep + 1} / ${stepCount}` : `  / ${stepCount}`}
-            </p>
+            {compactTimeline ? null : (
+              <p
+                className="mt-6 text-center font-label text-label-sm text-on-surface-secondary"
+                aria-live="polite"
+              >
+                {activeStep >= 0 ? `${activeStep + 1} / ${stepCount}` : `  / ${stepCount}`}
+              </p>
+            )}
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ export function SectionWave({ className = "text-surface", flip = false }: Sectio
       aria-hidden
     >
       <svg
-        className={`block h-14 w-full md:h-20 ${flip ? "-scale-x-100" : ""}`}
+        className={`block h-10 w-full sm:h-14 md:h-20 ${flip ? "-scale-x-100" : ""}`}
         viewBox="0 0 1440 80"
         preserveAspectRatio="none"
       >

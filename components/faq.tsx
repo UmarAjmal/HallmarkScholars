@@ -11,7 +11,7 @@ export function Faq({ nextWaveClassName = "text-surface-subtle" }: { nextWaveCla
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative bg-surface pt-16 md:pt-section"
+      className="relative scroll-mt-24 bg-surface pt-12 md:scroll-mt-28 md:pt-section"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-10 px-gutter-md sm:px-page-margin">
         <div className="flex flex-col gap-3">

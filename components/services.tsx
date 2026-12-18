@@ -21,7 +21,7 @@ export function Services() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative bg-surface pt-16 md:pt-section"
+      className="relative scroll-mt-24 bg-surface pt-12 md:scroll-mt-28 md:pt-section"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-gutter-md sm:px-page-margin">
         <div className="flex max-w-2xl flex-col gap-3">
@@ -42,7 +42,7 @@ export function Services() {
               <Link
                 key={item.title}
                 href={item.href}
-                className="flex h-full flex-col gap-3 rounded-lg border border-outline-subtle bg-surface p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-md"
+                className="flex h-full min-w-0 flex-col gap-3 rounded-lg border border-outline-subtle bg-surface p-5 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-md sm:p-6"
               >
                 <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary-tint text-primary">
                   <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
@@ -57,7 +57,7 @@ export function Services() {
         <div className="flex justify-center md:justify-start">
           <Link
             href="/services"
-            className="inline-flex items-center justify-center rounded-md border border-outline bg-surface px-6 py-3 font-label text-label-lg text-on-surface transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex w-full items-center justify-center rounded-md border border-outline bg-surface px-6 py-3 font-label text-label-lg text-on-surface transition-colors hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:w-auto"
           >
             {t.services.viewAll} →
           </Link>

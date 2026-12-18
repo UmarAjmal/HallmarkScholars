@@ -42,7 +42,7 @@ export function ServicesDetail() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative bg-surface-subtle pt-14 md:pt-section">
+      <section className="relative bg-surface-subtle pt-10 md:pt-section">
         <div className="mx-auto flex max-w-4xl flex-col gap-6 px-gutter-md sm:px-page-margin">
           <div className="flex flex-col gap-3">
             <h1 className="font-headline text-headline-lg-mobile text-balance text-on-surface md:text-headline-lg">

@@ -18,8 +18,8 @@ export function Footer() {
   ];
 
   return (
-    <footer className="bg-surface-subtle py-12">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-gutter-md sm:px-page-margin">
+    <footer className="bg-surface-subtle py-10 md:py-12">
+      <div className="mx-auto flex max-w-7xl min-w-0 flex-col gap-8 px-gutter-md sm:px-page-margin">
         <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12">
           <div className="flex flex-col gap-3 md:col-span-5">
             <Brand href="/" />

@@ -71,14 +71,14 @@ export function HowItWorks() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="how-it-works-section relative overflow-x-hidden bg-surface-subtle pt-16 md:pt-section"
+      className="how-it-works-section relative scroll-mt-24 overflow-x-clip bg-surface-subtle pt-12 md:scroll-mt-28 md:pt-section"
     >
       <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
         <div className="how-it-works-orb how-it-works-orb-a absolute -top-24 start-1/4 h-72 w-72 rounded-full bg-primary-tint blur-3xl" />
         <div className="how-it-works-orb how-it-works-orb-b absolute -bottom-16 end-0 h-64 w-64 rounded-full bg-emerald-tint blur-3xl" />
       </div>
 
-      <div className="relative mx-auto flex max-w-7xl flex-col gap-12 px-gutter-md sm:px-page-margin md:gap-14">
+      <div className="relative mx-auto flex max-w-7xl min-w-0 flex-col gap-8 px-gutter-md sm:px-page-margin md:gap-14">
         <header
           className={`how-it-works-intro flex max-w-3xl flex-col gap-4${inView ? " how-it-works-intro--visible" : ""}`}
         >
@@ -92,7 +92,7 @@ export function HowItWorks() {
         </header>
 
         <div
-          className={`how-it-works-snow-panel relative overflow-hidden rounded-2xl p-5 sm:p-6 md:p-8${
+          className={`how-it-works-snow-panel relative overflow-hidden rounded-2xl p-4 sm:p-6 md:p-8${
             inView ? " how-it-works-snow-panel--visible" : ""
           }`}
         >
@@ -113,7 +113,7 @@ export function HowItWorks() {
             ))}
           </div>
 
-          <div className="relative mb-6 hidden md:block" aria-hidden>
+          <div className="relative mb-5 md:mb-6" aria-hidden>
             <div className="h-1 overflow-hidden rounded-full bg-outline-subtle/80">
               <div
                 className="how-it-works-progress-bar h-full rounded-full bg-gradient-to-r from-primary via-sky-400 to-emerald-accent"
@@ -138,7 +138,7 @@ export function HowItWorks() {
                   style={{ ["--step-index" as string]: index }}
                 >
                   <article
-                    className={`how-it-works-card group relative flex h-full flex-col gap-5 rounded-xl border p-6 ${
+                    className={`how-it-works-card group relative flex h-full min-w-0 flex-col gap-4 overflow-hidden rounded-xl border p-5 sm:gap-5 sm:p-6 ${
                       isHighlighted
                         ? "how-it-works-card--lit border-primary/45"
                         : "border-white/60"

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/footer";
@@ -23,6 +23,13 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#1d4ed8",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -101,7 +108,7 @@ export default function RootLayout({
         </Script>
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <Providers>
-          <div className="flex min-h-screen flex-col bg-surface">
+          <div className="flex min-h-screen min-w-0 flex-col overflow-x-clip bg-surface">
             <TopAlert />
             <Header />
             {children}

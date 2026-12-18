@@ -16,7 +16,9 @@ export function Brand({
   return (
     <Link
       href={href}
-      className="inline-flex min-w-0 shrink-0 items-center gap-2 rounded-full px-0.5 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className={`inline-flex min-w-0 items-center gap-1.5 rounded-full px-0.5 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-2 ${
+        island ? "max-w-[58%] sm:max-w-none" : ""
+      }`}
     >
       <Image
         src={site.logoSrc}
@@ -29,7 +31,7 @@ export function Brand({
       <span
         className={`truncate font-headline tracking-tight text-on-surface ${
           island
-            ? "max-w-[7.5rem] text-sm font-semibold sm:max-w-none sm:text-title-md"
+            ? "min-w-0 text-sm font-semibold sm:text-title-md"
             : "text-title-md whitespace-nowrap"
         }`}
       >

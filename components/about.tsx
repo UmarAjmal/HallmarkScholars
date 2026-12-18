@@ -11,7 +11,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative bg-surface pt-16 md:pt-section"
+      className="relative scroll-mt-24 bg-surface pt-12 md:scroll-mt-28 md:pt-section"
     >
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-10 px-gutter-md sm:px-page-margin lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col gap-5 lg:col-span-7">

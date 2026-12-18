@@ -24,9 +24,9 @@ export function FaqList({
               aria-expanded={open}
               aria-controls={panelId}
               onClick={() => setOpenIndex(open ? -1 : index)}
-              className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="flex w-full min-w-0 cursor-pointer items-center justify-between gap-3 px-4 py-4 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:gap-4 sm:px-6 sm:py-5"
             >
-              <span className="font-title text-title-md text-on-surface">{item.q}</span>
+              <span className="min-w-0 text-start font-title text-body-md text-on-surface sm:text-title-md">{item.q}</span>
               <ChevronDown
                 className={`h-5 w-5 shrink-0 text-on-surface-secondary transition-transform duration-state-change ${open ? "rotate-180" : ""}`}
                 strokeWidth={1.75}
@@ -34,7 +34,7 @@ export function FaqList({
               />
             </button>
             {open ? (
-              <div id={panelId} className="px-6 pb-5">
+              <div id={panelId} className="px-4 pb-4 sm:px-6 sm:pb-5">
                 <p className="font-body text-body-md text-pretty text-on-surface-secondary">{item.a}</p>
               </div>
             ) : null}

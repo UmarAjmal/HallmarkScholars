@@ -23,7 +23,7 @@ export function ServicePageView({ slug }: { slug: string }) {
 
   return (
     <main className="flex-1">
-      <section className="relative bg-surface-subtle pt-14 md:pt-section">
+      <section className="relative bg-surface-subtle pt-10 md:pt-section">
         <div className="mx-auto flex max-w-4xl flex-col gap-6 px-gutter-md sm:px-page-margin">
           <Link
             href="/services"
@@ -39,7 +39,11 @@ export function ServicePageView({ slug }: { slug: string }) {
           {page.note ? (
             <p className="font-body text-body-md text-pretty text-on-surface-secondary">{page.note}</p>
           ) : null}
-          <ContactActions />
+          <ContactActions
+            className="w-full flex-col items-stretch sm:w-auto sm:flex-row"
+            bookClassName="w-full sm:w-auto"
+            whatsappClassName="w-full sm:w-auto"
+          />
         </div>
         <SectionWave className="mt-12 text-surface md:mt-16" />
       </section>

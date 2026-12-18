@@ -79,7 +79,7 @@ export function TopAlert() {
     <div
       role="region"
       aria-label={t.topAlert.ariaLabel}
-      className="relative z-[60] border-b border-primary-hover/40 bg-primary text-on-primary"
+      className="relative z-[60] border-b border-primary-hover/40 bg-primary pt-[env(safe-area-inset-top)] text-on-primary"
     >
       <div ref={viewportRef} className="top-alert-viewport overflow-hidden py-2.5">
         <div

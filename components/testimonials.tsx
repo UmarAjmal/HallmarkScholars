@@ -9,7 +9,7 @@ type TestimonialItem = { quote: string; name: string; program: string };
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
-    <figure className="testimonials-card group flex h-full min-h-[220px] w-[min(85vw,20rem)] shrink-0 flex-col gap-4 rounded-xl border border-outline-subtle bg-surface p-6 shadow-sm sm:w-80">
+    <figure className="testimonials-card group flex h-full min-h-[200px] w-[min(78vw,20rem)] shrink-0 flex-col gap-4 rounded-xl border border-outline-subtle bg-surface p-5 shadow-sm sm:min-h-[220px] sm:w-80 sm:p-6">
       <Quote
         className="testimonials-card-quote h-8 w-8 shrink-0 text-primary/30 transition-all duration-300 ease-out group-hover:scale-110 group-hover:text-primary"
         strokeWidth={1.5}
@@ -71,7 +71,7 @@ export function Testimonials() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="testimonials-section relative bg-surface-subtle pt-16 md:pt-section"
+      className="testimonials-section relative overflow-x-clip bg-surface-subtle pt-12 md:pt-section"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-gutter-md sm:px-page-margin">
         <div className="testimonials-intro flex max-w-2xl flex-col gap-3">
