@@ -1,13 +1,14 @@
 "use client";
 
-import { BookLink } from "@/components/book-link";
+import { ContactActions } from "@/components/contact-actions";
+import { SectionWave } from "@/components/section-wave";
 import { useLanguage } from "@/lib/i18n";
 
 export function FinalCta() {
   const { t } = useLanguage();
 
   return (
-    <section aria-labelledby="final-cta-heading" className="bg-primary py-16 text-on-primary md:py-section">
+    <section aria-labelledby="final-cta-heading" className="relative bg-primary pt-16 text-on-primary md:pt-section">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 px-gutter-md text-center sm:px-page-margin">
         <h2
           id="final-cta-heading"
@@ -16,10 +17,9 @@ export function FinalCta() {
           {t.finalCta.heading}
         </h2>
         <p className="max-w-prose font-body text-body-lg text-pretty text-on-primary/90">{t.finalCta.sub}</p>
-        <BookLink variant="onPrimary" icon>
-          {t.cta.bookFree}
-        </BookLink>
+        <ContactActions variant="onPrimary" whatsappVariant="primary" className="justify-center" />
       </div>
+      <SectionWave className="mt-12 text-surface-subtle md:mt-16" flip />
     </section>
   );
 }

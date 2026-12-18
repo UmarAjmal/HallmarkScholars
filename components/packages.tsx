@@ -1,7 +1,6 @@
 "use client";
 
 import { Check } from "lucide-react";
-import { BookLink } from "@/components/book-link";
 import { useLanguage } from "@/lib/i18n";
 
 export function Packages() {
@@ -30,27 +29,18 @@ export function Packages() {
               key={pkg.name}
               className={
                 pkg.popular
-                  ? "flex h-full flex-col justify-between gap-6 rounded-lg border-2 border-primary bg-surface p-6 shadow-md"
-                  : "flex h-full flex-col justify-between gap-6 rounded-lg border border-outline-subtle bg-surface p-6"
+                  ? "flex h-full flex-col gap-6 rounded-lg border-2 border-primary bg-surface p-6 shadow-md"
+                  : "flex h-full flex-col gap-6 rounded-lg border border-outline-subtle bg-surface p-6"
               }
             >
               <div className="flex flex-col gap-4">
-                {pkg.popular ? (
-                  <header className="flex items-start justify-between gap-3">
-                    <div className="flex flex-col gap-1">
-                      <h3 className="font-title text-title-md text-on-surface">{pkg.name}</h3>
-                      <p className="font-body text-body-sm text-on-surface-secondary">{pkg.desc}</p>
-                    </div>
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-tint px-3 py-1 text-on-primary-tint">
-                      <span className="font-label text-label-sm">{t.packages.popular}</span>
-                    </span>
-                  </header>
-                ) : (
-                  <header className="flex flex-col gap-1">
-                    <h3 className="font-title text-title-md text-on-surface">{pkg.name}</h3>
-                    <p className="font-body text-body-sm text-on-surface-secondary">{pkg.desc}</p>
-                  </header>
-                )}
+                <header className="flex flex-col gap-1">
+                  <h3 className="font-title text-title-md text-on-surface">{pkg.name}</h3>
+                  {pkg.popular ? (
+                    <p className="font-label text-label-sm text-primary">{t.packages.popular}</p>
+                  ) : null}
+                  <p className="font-body text-body-sm text-on-surface-secondary">{pkg.desc}</p>
+                </header>
                 <div className="font-headline text-headline-lg text-on-surface">{pkg.price}</div>
                 <ul className="flex flex-col gap-2.5 text-on-surface-secondary">
                   {pkg.features.map((feature) => (
@@ -61,9 +51,6 @@ export function Packages() {
                   ))}
                 </ul>
               </div>
-              <footer>
-                <BookLink variant={pkg.popular ? "primaryFull" : "outlineFull"}>{t.cta.bookNow}</BookLink>
-              </footer>
             </article>
           ))}
         </div>

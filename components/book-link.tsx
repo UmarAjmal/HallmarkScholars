@@ -5,7 +5,7 @@ const variants = {
   primary:
     "rounded-md bg-primary px-6 py-3.5 text-on-primary hover:bg-primary-hover focus-visible:ring-primary focus-visible:ring-offset-2",
   compact:
-    "rounded-md bg-primary px-5 py-2.5 text-on-primary hover:bg-primary-hover focus-visible:ring-primary focus-visible:ring-offset-2",
+    "rounded-full bg-primary px-4 py-2 text-on-primary hover:bg-primary-hover focus-visible:ring-primary focus-visible:ring-offset-2 sm:px-5 sm:py-2.5",
   outline:
     "rounded-md border border-outline bg-surface px-6 py-3.5 text-on-surface hover:bg-surface-subtle focus-visible:ring-primary focus-visible:ring-offset-2",
   outlineFull:

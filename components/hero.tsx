@@ -5,30 +5,22 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
-  GraduationCap,
   Languages,
   ListChecks,
   ShieldCheck,
   Video,
 } from "lucide-react";
-import { BookLink } from "@/components/book-link";
+import Link from "next/link";
+import { SectionWave } from "@/components/section-wave";
 import { useLanguage } from "@/lib/i18n";
 
 export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section className="bg-surface py-16 md:py-section">
+    <section className="relative bg-surface pt-16 md:pt-section">
       <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-gutter-md sm:px-page-margin lg:grid-cols-12 lg:gap-gutter-xl">
         <div className="flex flex-col items-start gap-gutter-lg lg:col-span-7">
-          <span
-            role="status"
-            className="inline-flex items-center gap-2 rounded-full bg-primary-tint px-3.5 py-1.5 text-on-primary-tint"
-          >
-            <GraduationCap className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.75} aria-hidden />
-            <span className="font-label text-label-sm">{t.hero.eyebrow}</span>
-          </span>
-
           <h1 className="font-display text-display-lg-mobile text-balance text-on-surface md:text-display-lg">
             {t.hero.headline}
           </h1>
@@ -38,9 +30,12 @@ export function Hero() {
           </p>
 
           <div className="flex flex-wrap items-center gap-gutter-md pt-2">
-            <BookLink variant="primary" icon>
-              {t.cta.bookFree}
-            </BookLink>
+            <Link
+              href="/services"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-6 py-3.5 text-on-primary transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              <span className="font-label text-label-lg">{t.services.viewAll}</span>
+            </Link>
             <a
               href="#how-it-works"
               className="inline-flex items-center justify-center gap-2 rounded-md border border-outline bg-surface px-6 py-3.5 text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
@@ -71,21 +66,12 @@ export function Hero() {
             aria-label={t.roadmap.title}
             className="flex flex-col gap-5 rounded-lg border border-outline-subtle bg-surface p-6 shadow-md"
           >
-            <header className="flex items-start justify-between gap-4 border-b border-outline-subtle pb-4">
-              <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-2">
-                  <ListChecks className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden />
-                  <h2 className="font-title text-title-md text-on-surface">{t.roadmap.title}</h2>
-                </div>
-                <p className="font-body text-body-sm text-on-surface-secondary">{t.roadmap.subtitle}</p>
+            <header className="flex flex-col gap-1 border-b border-outline-subtle pb-4">
+              <div className="flex items-center gap-2">
+                <ListChecks className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden />
+                <h2 className="font-title text-title-md text-on-surface">{t.roadmap.title}</h2>
               </div>
-              <span
-                role="status"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-tint px-3 py-1 text-on-emerald-tint"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-accent" aria-hidden />
-                <span className="font-label text-label-sm">{t.roadmap.onTrack}</span>
-              </span>
+              <p className="font-body text-body-sm text-on-surface-secondary">{t.roadmap.subtitle}</p>
             </header>
 
             <ul className="flex flex-col gap-3" aria-label={t.roadmap.title}>
@@ -94,14 +80,14 @@ export function Hero() {
                   key={item.title}
                   className={
                     item.status === "active"
-                      ? "flex items-start gap-3 rounded-md border border-primary/20 bg-primary-tint p-3.5"
+                      ? "flex items-start gap-3 rounded-md border border-primary bg-surface p-3.5 shadow-sm"
                       : item.status === "done"
                         ? "flex items-start gap-3 rounded-md border border-outline-subtle bg-surface-subtle p-3.5"
                         : "flex items-start gap-3 rounded-md border border-outline-subtle bg-surface p-3.5"
                   }
                 >
                   {item.status === "done" ? (
-                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-tint text-on-emerald-tint">
+                    <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-emerald-accent/30 bg-surface text-emerald-accent">
                       <Check className="h-3.5 w-3.5 text-emerald-accent" strokeWidth={2} aria-hidden />
                     </span>
                   ) : item.status === "active" ? (
@@ -117,7 +103,7 @@ export function Hero() {
                   <div className="flex flex-1 flex-col gap-0.5">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`font-label text-label-md ${item.status === "active" ? "text-on-primary-tint" : "text-on-surface"}`}
+                        className="font-label text-label-md text-on-surface"
                       >
                         {item.title}
                       </span>
@@ -138,6 +124,7 @@ export function Hero() {
           </article>
         </div>
       </div>
+      <SectionWave className="mt-12 text-surface-subtle md:mt-16" />
     </section>
   );
 }

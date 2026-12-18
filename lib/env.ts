@@ -13,7 +13,7 @@ function required(name: string): string {
   return value;
 }
 
-/** Use when you add secrets (e.g. DATABASE_URL) — not needed for the starter template. */
+/** Use when you add secrets (e.g. DATABASE_URL) not needed for the starter template. */
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   /** Example: call `env.require("DATABASE_URL")` once you add it to .env.local */

@@ -1,4 +1,4 @@
-const defaultUrl = "http://localhost:3000";
+const defaultUrl = "https://hallmarkscholars.com";
 const defaultName = "Hallmark Scholars";
 
 function trimTrailingSlash(url: string) {
@@ -16,12 +16,16 @@ export const site = {
     process.env.NEXT_PUBLIC_SITE_URL?.trim() || defaultUrl,
   ),
   name: process.env.NEXT_PUBLIC_SITE_NAME?.trim() || defaultName,
+  logoSrc: "/HS_Logo.jpeg",
   calendlyUrl:
     optional(process.env.NEXT_PUBLIC_CALENDLY_URL) ||
-    "https://calendly.com/umarajmaldeveloper/30min",
+    "https://calendly.com/hallmarkscholars/free-20-minute-research-clarity-session",
   email: optional(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   linkedin: optional(process.env.NEXT_PUBLIC_LINKEDIN_URL),
   instagram: optional(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
   x: optional(process.env.NEXT_PUBLIC_X_URL),
-  whatsapp: optional(process.env.NEXT_PUBLIC_WHATSAPP_URL),
+  whatsappPhone: "03263392082",
+  whatsapp:
+    optional(process.env.NEXT_PUBLIC_WHATSAPP_URL) ||
+    "https://wa.me/923263392082",
 } as const;

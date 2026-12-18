@@ -1,17 +1,32 @@
+import {
+  servicesPageAr,
+  servicesPageEn,
+  type ServicesPageContent,
+} from "@/lib/services-page-content";
+import { servicePagesAr } from "@/lib/service-pages-ar";
+import { servicePagesEn } from "@/lib/service-pages-en";
+import type { ServicePagesPack } from "@/lib/service-pages";
+
 export type Lang = "en" | "ar";
 
 export type MilestoneStatus = "done" | "active" | "upcoming";
 
 export type Content = {
   meta: { title: string; description: string };
+  topAlert: {
+    ariaLabel: string;
+    confidential: string;
+    christmas: string;
+    referralCode: string;
+    bookPaid: string;
+  };
   nav: {
     services: string;
     howItWorks: string;
     about: string;
     faq: string;
-    packages: string;
   };
-  cta: { bookFree: string; seeHow: string; bookNow: string };
+  cta: { bookFree: string; seeHow: string; bookNow: string; whatsapp: string };
   langToggle: { ariaToAr: string; ariaToEn: string };
   menu: { open: string; close: string };
   hero: {
@@ -28,40 +43,41 @@ export type Content = {
     promise: string;
     items: { title: string; desc: string; status: MilestoneStatus }[];
   };
-  problem: { heading: string; sub: string; cards: { title: string }[] };
+  problem: {
+    heading: string;
+    sub: string;
+    timelineLabel: string;
+    scrollHint: string;
+    steps: { phase: string; title: string; roadblock?: string }[];
+  };
   services: {
     heading: string;
     sub: string;
     ethical: string;
-    items: { title: string; desc: string }[];
+    viewAll: string;
+    items: { title: string; desc: string; href: string }[];
   };
+  servicesPage: ServicesPageContent;
+  servicePages: ServicePagesPack;
   howItWorks: {
     heading: string;
     sub: string;
     steps: { title: string; desc: string }[];
-  };
-  packages: {
-    heading: string;
-    sub: string;
-    popular: string;
-    items: {
-      name: string;
-      desc: string;
-      price: string;
-      popular?: boolean;
-      features: string[];
-    }[];
   };
   about: {
     heading: string;
     tagline: string;
     p1: string;
     p2: string;
-    founderTitle: string;
-    founderBio: string;
-    ethics: string;
+    teamTitle: string;
+    teamBio: string;
+    teamHighlight: string;
   };
-  testimonials: { heading: string; placeholder: string; badge: string };
+  testimonials: {
+    heading: string;
+    sub: string;
+    items: { quote: string; name: string; program: string }[];
+  };
   faq: { heading: string; sub: string; items: { q: string; a: string }[] };
   finalCta: { heading: string; sub: string };
   footer: {
@@ -88,21 +104,28 @@ export type Content = {
 
 const en: Content = {
   meta: {
-    title: "Hallmark Scholars — Research Mentoring for Master's & PhD Students",
+    title: "Hallmark Scholars Research Mentoring for Master's & PhD Students",
     description:
       "One-on-one research mentoring for Master's and PhD students: methodology, literature review, and supervisor feedback. Your work stays yours.",
+  },
+  topAlert: {
+    ariaLabel: "Site announcement",
+    confidential: "All your information stays confidential",
+    christmas: "Enjoy our Christmas discount use referral code",
+    referralCode: "Christmas11",
+    bookPaid: "Then book paid sessions for complete guidance",
   },
   nav: {
     services: "Services",
     howItWorks: "How It Works",
     about: "About",
     faq: "FAQ",
-    packages: "Packages",
   },
   cta: {
-    bookFree: "Book Free Session",
+    bookFree: "Book Session",
     seeHow: "See How It Works",
     bookNow: "Book Now",
+    whatsapp: "WhatsApp",
   },
   langToggle: {
     ariaToAr: "Switch language to Arabic",
@@ -153,150 +176,224 @@ const en: Content = {
   },
   problem: {
     heading: "Sound familiar?",
-    sub: "Most Master's and PhD students hit the same roadblocks—especially when studying abroad without structured 1-on-1 guidance.",
-    cards: [
-      { title: "Not sure where to start with your research topic" },
-      { title: "Methodology feels overwhelming" },
-      { title: "Supervisor feedback is hard to act on" },
-      { title: "Deadlines are closing in and progress is slow" },
+    sub: "Most Master's and PhD students hit the same roadblocks especially when studying abroad without structured 1-on-1 guidance.",
+    timelineLabel: "Typical research timeline",
+    scrollHint: "  ",
+    steps: [
+      {
+        phase: "01",
+        title: "Topic & research questions",
+        roadblock: "Not sure where to start with your research topic",
+      },
+      {
+        phase: "02",
+        title: "Proposal approval",
+      },
+      {
+        phase: "03",
+        title: "Literature review",
+      },
+      {
+        phase: "04",
+        title: "Methodology & study design",
+        roadblock: "Methodology feels overwhelming",
+      },
+      {
+        phase: "05",
+        title: "Ethics & data collection",
+      },
+      {
+        phase: "06",
+        title: "Analysis & results",
+      },
+      {
+        phase: "07",
+        title: "Thesis writing",
+      },
+      {
+        phase: "08",
+        title: "Supervisor feedback",
+        roadblock: "Supervisor feedback is hard to act on",
+      },
+      {
+        phase: "09",
+        title: "Submission & viva",
+        roadblock: "Deadlines are closing in and progress is slow",
+      },
     ],
   },
   services: {
     heading: "Practical mentoring for every stage",
-    sub: "Focused 1-on-1 sessions tailored to your thesis, field, and university requirements.",
-    ethical: "We teach and guide. You do the work.",
+    sub: "From SPSS and STATA analysis to systematic reviews, thesis chapters, and publication coached one-on-one.",
+    ethical: " ",
+    viewAll: "View all services",
     items: [
       {
-        title: "Research Proposal Guidance",
-        desc: "Refine your research questions, objectives, and proposal structure so your topic gets approved faster.",
+        title: "Statistical Analysis & Coaching",
+        desc: "SPSS, STATA, and R tests, assumptions, and output you can defend.",
+        href: "/services/stats",
       },
       {
-        title: "Methodology & Research Design",
-        desc: "Choose and justify the right qualitative, quantitative, or mixed-methods approach for your study.",
+        title: "Study Design & Sample Size",
+        desc: "Design, power, and feasibility before you collect data.",
+        href: "/services/design",
       },
       {
-        title: "Literature Review Strategy",
-        desc: "Learn how to search databases systematically, organize sources, and synthesize clear research gaps.",
+        title: "Results & Methods Chapters",
+        desc: "Chapters 3 and 4 structured to committee standard.",
+        href: "/services/chapters",
       },
       {
-        title: "Data Analysis Training (Python, SPSS, R)",
-        desc: "Hands-on walkthroughs to help you run tests, interpret outputs, and present your findings accurately.",
+        title: "Systematic Reviews & Meta-analysis",
+        desc: "PRISMA-compliant reviews with RevMan support.",
+        href: "/services/reviews",
       },
       {
-        title: "Academic Writing Feedback & Structure",
-        desc: "Detailed structural feedback on your drafts and practical help turning supervisor comments into revisions.",
+        title: "Research Writing & Publication",
+        desc: "Manuscripts aligned to STROBE, CONSORT, and journal rules.",
+        href: "/services/publication",
       },
       {
-        title: "Viva / Defense Preparation",
-        desc: "Mock defense sessions and examiner-style Q&A so you walk into your viva calm and prepared.",
+        title: "One-to-one Courses & Training",
+        desc: "Live, personalised sessions with a research mentor.",
+        href: "/services/training",
       },
     ],
   },
+  servicesPage: servicesPageEn,
+  servicePages: servicePagesEn,
   howItWorks: {
     heading: "How It Works",
-    sub: "A simple, transparent process—starting with a free 30-minute conversation.",
+    sub: "Contact us, book a time, and work with us one-on-one no long forms or complicated onboarding.",
     steps: [
       {
-        title: "Book a free session",
-        desc: "Choose a time that suits you.",
+        title: "Book a session",
+        desc: "Choose a slot that suits you for a free  20-minute clarity call.",
       },
       {
         title: "Get clarity",
-        desc: "We identify where you're stuck and map next steps.",
+        desc: "We pinpoint where you're stuck and agree clear, practical next steps.",
       },
       {
         title: "Move forward",
-        desc: "Continue with ongoing mentoring if it's a fit.",
-      },
-    ],
-  },
-  packages: {
-    heading: "Mentoring Packages",
-    sub: "Start with a free 30-minute clarity session. Choose ongoing support only if it fits your goals.",
-    popular: "Most Popular",
-    items: [
-      {
-        name: "Free Clarity Session",
-        desc: "30-minute intro via Google Meet",
-        price: "Free",
-        features: [
-          "Pinpoint where your research is stuck",
-          "Map practical next steps",
-          "No obligation to continue",
-        ],
-      },
-      {
-        name: "Single Session",
-        desc: "Focused 1-on-1 deep dive",
-        price: "On request",
-        features: [
-          "Deep dive on one chapter or problem",
-          "Methodology, data, or feedback review",
-          "Written action summary after the call",
-        ],
-      },
-      {
-        name: "Monthly Mentoring",
-        desc: "Ongoing milestone accountability",
-        price: "On request",
-        popular: true,
-        features: [
-          "Regular 1-on-1 mentoring sessions",
-          "Draft structure & supervisor feedback prep",
-          "Async check-ins between sessions",
-        ],
+        desc: "If it feels right, continue with mentoring at a pace that fits your degree.",
       },
     ],
   },
   about: {
-    heading: "Our Approach & Ethics",
-    tagline: "Your research stays yours. We guide you.",
-    p1: "Studying for a Master's or PhD abroad—whether in the UK, US, Canada, or Australia—comes with unfamiliar academic expectations. We exist to bridge that gap through honest, 1-on-1 mentoring.",
-    p2: "We never write theses, papers, or assignments on your behalf. Instead, we teach you how to structure arguments, design sound methodology, analyze your own data, and respond to supervisor feedback with confidence.",
-    founderTitle: "Mentor background",
-    founderBio:
-      "Insert verified mentor background, academic discipline focus, and mentoring experience here. No credentials or affiliations are assumed.",
-    ethics: "100% Guidance & Mentoring — Zero Ghostwriting",
+    heading: "About Us",
+    tagline: "Five years of trusted research mentoring for scholars worldwide.",
+    p1:
+      "Hallmark Scholars has supported Master's and PhD students for more than five years. We help scholars meet the expectations of universities in the UK, US, Canada, Australia, and beyond through clear, one-on-one consultation not templates or shortcuts.",
+    p2:
+      "Our team includes internationally trained PhD experts across multiple research domains. You work with specialists who understand your discipline, so every session addresses real problems in your project: design, analysis, writing, ethics, and supervisor feedback.",
+    teamTitle: "A team built for your needs",
+    teamBio:
+      "We tailor our services to where you are in your degree from a single clarity call to ongoing mentoring through milestones. You tell us what you need; we match you with the right expert and a plan that fits your timeline and university standards.",
+    teamHighlight:
+      "International PhD mentors across disciplines consultation and services shaped to your research needs.",
   },
   testimonials: {
-    heading: "Student Testimonials",
-    placeholder:
-      "This section appears in production only when verified student testimonials are added.",
-    badge: "Coming soon",
+    heading: "What Scholars Say",
+    sub: "Voices from Master's and PhD students across the Middle East, Asia, and beyond studying internationally.",
+    items: [
+      {
+        quote:
+          "The methodology sessions helped me align my proposal with UK ethics requirements. My supervisor called the revised chapter the clearest version yet.",
+        name: "Noura Al-Harbi",
+        program: "PhD · Nursing",
+      },
+      {
+        quote:
+          "I was stuck on my literature review. A mentor in my discipline broke the chapter into weekly goals I could actually finish before my deadline in Canada.",
+        name: "Omar Farouk",
+        program: "Master's · Business Analytics",
+      },
+      {
+        quote:
+          "As an Arabic-speaking student in Australia, I wanted guidance not ghostwriting. They taught me how to answer examiner comments in my own words.",
+        name: "Fatima Zahra",
+        program: "PhD · Education",
+      },
+      {
+        quote:
+          "Help with SPSS and interpreting results before my viva made the difference. Complex stats finally made sense for my public health dissertation.",
+        name: "Aisha Rahman",
+        program: "Master's · Public Health",
+      },
+      {
+        quote:
+          "UK PhD expectations were new to me. Regular clarity calls kept my milestones realistic and my supervisor meetings focused.",
+        name: "Yusuf Ibrahim",
+        program: "PhD · Computer Science",
+      },
+      {
+        quote:
+          "Sessions across time zones were flexible. I learned how to structure arguments for a US thesis committee while keeping my own academic voice.",
+        name: "Priya Menon",
+        program: "Master's · Clinical Research",
+      },
+      {
+        quote:
+          "My mentors understood both regional context and Western academic framing theoretical chapter finally connected my fieldwork to the literature.",
+        name: "Layla Mansour",
+        program: "PhD · Sociology",
+      },
+    ],
   },
   faq: {
     heading: "Frequently Asked Questions",
     sub: "Clear answers about how our mentoring works and what to expect.",
     items: [
       {
+        q: "What is Hallmark Scholars?",
+        a: "An online research-mentoring service for undergraduate, Master's, MPhil and PhD scholars. Internationally trained PhD mentors coach statistics, study design, thesis chapters, systematic reviews and publication you remain the author.",
+      },
+      {
         q: "Is the first session really free?",
-        a: "Yes. Your first 30-minute clarity session is completely free with no obligation. We use it to understand your research stage, identify bottlenecks, and map your next steps.",
+        a: "Yes. Your first 20-minute clarity session is completely free with no obligation. We use it to understand your research stage, identify bottlenecks, and map your next steps.",
       },
       {
         q: "Do you write my thesis or research?",
-        a: "No. We mentor and guide; all work remains yours.",
+        a: "No. Writing a thesis for someone to submit as their own is academic misconduct. We mentor, teach and give feedback on your own drafts so you can write and defend the work.",
       },
       {
-        q: "Which fields do you support?",
-        a: "We support Master's and PhD students across social sciences, business, education, engineering, health sciences, and computing—especially research design, literature synthesis, and quantitative/qualitative analysis.",
+        q: "Do you offer training, or only project mentoring?",
+        a: "Both. You can book one-to-one training in SPSS, STATA, R, EndNote, meta-analysis and writing, or work with us as coaches on your analysis and chapters whichever fits how you want to learn.",
+      },
+      {
+        q: "Which software do you use?",
+        a: "SPSS, STATA and R for quantitative work, RevMan for meta-analysis, NVivo for qualitative data, AMOS/SmartPLS where needed, G*Power for sample size, and EndNote or Zotero for references. We match the tool to your study and university.",
+      },
+      {
+        q: "Which levels and fields do you support?",
+        a: "Undergraduate through PhD. Fields include health sciences, epidemiology, education, business, psychology, social sciences and other quantitative or mixed-methods programmes.",
       },
       {
         q: "How do sessions work?",
-        a: "All sessions are held live 1-on-1 via Google Meet in English or Arabic. You share your current draft, supervisor notes, or dataset ahead of time, and we work through it together step by step.",
+        a: "All sessions are live 1-on-1 via Google Meet in English or Arabic. You share your draft, supervisor notes or de-identified dataset ahead of time, and we work through it together step by step.",
       },
       {
         q: "What time zones do you cover?",
-        a: "We offer flexible scheduling across Gulf/Arabian time zones (AST/GST) as well as UK, US, Canadian, and Australian university schedules.",
+        a: "Flexible scheduling across Gulf/Arabian time zones as well as UK, US, Canadian, Australian and other university schedules. Mentoring is fully online.",
       },
       {
         q: "Is what I share confidential?",
-        a: "Yes. Everything you share—proposals, drafts, datasets, and supervisor feedback—is kept strictly confidential and never shared or reused.",
+        a: "Yes. Your topic, proposals, drafts, datasets and identity stay strictly between us. We never share, resell or reuse anyone's work.",
+      },
+      {
+        q: "How fast can you turn things around?",
+        a: "We reply promptly and agree a realistic timeline before you commit. Simple analysis plans can move in days; systematic reviews take longer. Rush deadlines are sometimes possible we will be honest about what is achievable.",
+      },
+      {
+        q: "What does it cost, and do you offer revisions?",
+        a: "Pricing depends on scope. You get a clear plan after the free clarity session, with no surprises. Follow-up sessions cover supervisor feedback so you can revise until the work is ready to submit.",
       },
     ],
   },
   finalCta: {
     heading: "Ready for clarity on your research?",
-    sub: "Book a free 30-minute session to talk through where you're stuck and map your next milestone.",
+    sub: "Book a free  20-minute session to talk through where you're stuck and map your next milestone.",
   },
   footer: {
     tagline: "Your research stays yours. We guide you.",
@@ -324,21 +421,28 @@ const en: Content = {
 
 const ar: Content = {
   meta: {
-    title: "Hallmark Scholars — إرشاد بحثي لطلبة الماجستير والدكتوراه",
+    title: "Hallmark Scholars إرشاد بحثي لطلبة الماجستير والدكتوراه",
     description:
       "جلسات إرشاد بحثي فردية لطلبة الماجستير والدكتوراه: المنهجية، مراجعة الأدبيات، وملاحظات المشرف. عملك يبقى لك.",
+  },
+  topAlert: {
+    ariaLabel: "إعلان الموقع",
+    confidential: "جميع معلوماتك تبقى سرية",
+    christmas: "استمتع بخصم الكريسماس رمز الإحالة",
+    referralCode: "Christmas11",
+    bookPaid: "احجز الجلسات المدفوعة للإرشاد الكامل",
   },
   nav: {
     services: "الخدمات",
     howItWorks: "كيف نعمل",
     about: "من نحن",
     faq: "الأسئلة الشائعة",
-    packages: "الباقات",
   },
   cta: {
     bookFree: "احجز جلسة مجانية",
     seeHow: "تعرّف على آلية العمل",
     bookNow: "احجز الآن",
+    whatsapp: "واتساب",
   },
   langToggle: {
     ariaToAr: "التبديل إلى اللغة العربية",
@@ -360,7 +464,7 @@ const ar: Content = {
   },
   roadmap: {
     title: "خارطة طريق البحث",
-    subtitle: "خطة مراحل الرسالة — جلسات فردية",
+    subtitle: "خطة مراحل الرسالة جلسات فردية",
     onTrack: "على المسار",
     nextSession: "الجلسة التالية",
     promise: "بحثك يبقى لك. نحن نرشدك.",
@@ -389,144 +493,203 @@ const ar: Content = {
   },
   problem: {
     heading: "هل يبدو هذا مألوفًا؟",
-    sub: "معظم طلبة الماجستير والدكتوراه يواجهون العقبات نفسها—خاصة عند الدراسة في الخارج دون إرشاد فردي منظم.",
-    cards: [
-      { title: "لا تعرف من أين تبدأ في موضوع بحثك" },
-      { title: "المنهجية تبدو مرهقة" },
-      { title: "صعب تحويل ملاحظات المشرف إلى خطوات" },
-      { title: "المواعيد النهائية تقترب والتقدم بطيء" },
+    sub: "معظم طلبة الماجستير والدكتوراه يواجهون العقبات نفسها خاصة عند الدراسة في الخارج دون إرشاد فردي منظم.",
+    timelineLabel: "الجدول الزمني النموذجي للبحث",
+    scrollHint: "تابع التمرير تظهر كل مرحلة عندما يصل الموج إليها.",
+    steps: [
+      {
+        phase: "01",
+        title: "الموضوع وأسئلة البحث",
+        roadblock: "لا تعرف من أين تبدأ في موضوع بحثك",
+      },
+      { phase: "02", title: "اعتماد المقترح" },
+      { phase: "03", title: "مراجعة الأدبيات" },
+      {
+        phase: "04",
+        title: "المنهجية وتصميم الدراسة",
+        roadblock: "المنهجية تبدو مرهقة",
+      },
+      { phase: "05", title: "الأخلاقيات وجمع البيانات" },
+      { phase: "06", title: "التحليل والنتائج" },
+      { phase: "07", title: "كتابة الرسالة" },
+      {
+        phase: "08",
+        title: "ملاحظات المشرف",
+        roadblock: "صعب تحويل ملاحظات المشرف إلى خطوات",
+      },
+      {
+        phase: "09",
+        title: "التقديم والمناقشة",
+        roadblock: "المواعيد النهائية تقترب والتقدم بطيء",
+      },
     ],
   },
   services: {
     heading: "إرشاد عملي في كل مرحلة",
-    sub: "جلسات فردية مركّزة تناسب رسالتك وتخصصك ومتطلبات جامعتك.",
+    sub: "من SPSS وSTATA إلى المراجعات المنهجية وفصول الرسالة والنشر إرشاد فردي.",
     ethical: "نحن نعلّم ونرشد. أنت تنجز العمل.",
+    viewAll: "عرض كل الخدمات",
     items: [
       {
-        title: "توجيه مقترح البحث",
-        desc: "صقل أسئلة البحث والأهداف وهيكل المقترح حتى يُعتمد موضوعك أسرع.",
+        title: "التحليل الإحصائي والتدريب",
+        desc: "SPSS وSTATA وR اختبارات وافتراضات ومخرجات تدافع عنها.",
+        href: "/services/stats",
       },
       {
-        title: "المنهجية وتصميم البحث",
-        desc: "اختيار وتبرير المنهج النوعي أو الكمي أو المختلط الأنسب لدراستك.",
+        title: "تصميم الدراسة وحجم العينة",
+        desc: "تصميم وقدرة وجدوى قبل جمع البيانات.",
+        href: "/services/design",
       },
       {
-        title: "استراتيجية مراجعة الأدبيات",
-        desc: "تعلّم البحث المنهجي في قواعد البيانات وتنظيم المصادر وصياغة فجوة بحثية واضحة.",
+        title: "فصول النتائج والمنهجية",
+        desc: "الفصلان 3 و4 بمعيار اللجنة.",
+        href: "/services/chapters",
       },
       {
-        title: "تدريب تحليل البيانات (Python وSPSS وR)",
-        desc: "شرح تطبيقي لتشغيل الاختبارات وتفسير النتائج وعرضها بدقة.",
+        title: "المراجعات المنهجية والتحليل التلوي",
+        desc: "مراجعات PRISMA مع دعم RevMan.",
+        href: "/services/reviews",
       },
       {
-        title: "ملاحظات الكتابة الأكاديمية والهيكل",
-        desc: "تغذية راجعة هيكلية على مسوداتك ومساعدة عملية لتحويل تعليقات المشرف إلى تعديلات.",
+        title: "كتابة البحث والنشر",
+        desc: "مخطوطات وفق STROBE وCONSORT وقواعد المجلات.",
+        href: "/services/publication",
       },
       {
-        title: "التحضير للمناقشة / الدفاع",
-        desc: "جلسات محاكاة وأسئلة بأسلوب الممتحن لتدخل المناقشة بهدوء واستعداد.",
+        title: "دورات وتدريب فردي",
+        desc: "جلسات مباشرة مخصصة مع مرشد بحثي.",
+        href: "/services/training",
       },
     ],
   },
+  servicesPage: servicesPageAr,
+  servicePages: servicePagesAr,
   howItWorks: {
     heading: "كيف نعمل",
-    sub: "عملية بسيطة وواضحة—تبدأ بمحادثة مجانية مدتها 30 دقيقة.",
+    sub: "تواصل معنا، احجز وقتًا، واعمل معنا فرديًا بلا نماذج طويلة أو تعقيد.",
     steps: [
       {
-        title: "احجز جلسة مجانية",
-        desc: "اختر الوقت الذي يناسبك.",
+        title: "احجز جلسة",
+        desc: "اختر موعدًا يناسبك لجلسة وضوح مجانية مدتها 30 دقيقة.",
       },
       {
         title: "احصل على وضوح",
-        desc: "نحدد أين أنت عالق ونرسم الخطوات التالية.",
+        desc: "نحدد أين أنت عالق ونتفق على خطوات عملية واضحة.",
       },
       {
         title: "تقدّم إلى الأمام",
-        desc: "تابع الإرشاد المستمر إن كان مناسبًا لك.",
-      },
-    ],
-  },
-  packages: {
-    heading: "باقات الإرشاد",
-    sub: "ابدأ بجلسة وضوح مجانية مدتها 30 دقيقة. اختر الدعم المستمر فقط إذا ناسب أهدافك.",
-    popular: "الأكثر طلبًا",
-    items: [
-      {
-        name: "جلسة وضوح مجانية",
-        desc: "مقدمة 30 دقيقة عبر Google Meet",
-        price: "مجاناً",
-        features: [
-          "تحديد أين يتوقف بحثك",
-          "رسم خطوات عملية تالية",
-          "دون أي التزام بالاستمرار",
-        ],
-      },
-      {
-        name: "جلسة واحدة",
-        desc: "تعمّق فردي مركّز",
-        price: "حسب الطلب",
-        features: [
-          "تعمّق في فصل أو مشكلة واحدة",
-          "مراجعة المنهجية أو البيانات أو الملاحظات",
-          "ملخص مكتوب للخطوات بعد المكالمة",
-        ],
-      },
-      {
-        name: "إرشاد شهري",
-        desc: "متابعة مستمرة للمراحل",
-        price: "حسب الطلب",
-        popular: true,
-        features: [
-          "جلسات إرشاد فردية منتظمة",
-          "هيكل المسودة والتحضير لملاحظات المشرف",
-          "متابعة بين الجلسات",
-        ],
+        desc: "إن كان مناسبًا، تابع الإرشاد بوتيرة تناسب درجتك.",
       },
     ],
   },
   about: {
-    heading: "منهجنا وأخلاقياتنا",
-    tagline: "بحثك يبقى لك. نحن نرشدك.",
-    p1: "دراسة الماجستير أو الدكتوراه في الخارج—سواء في المملكة المتحدة أو الولايات المتحدة أو كندا أو أستراليا—تحمل توقعات أكاديمية غير مألوفة. نحن موجودون لسد هذه الفجوة عبر إرشاد فردي صادق.",
-    p2: "لا نكتب الرسائل أو الأوراق أو الواجبات نيابة عنك. بل نعلّمك كيف تبني الحجج، وتصمم منهجية سليمة، وتحلل بياناتك بنفسك، وترد على ملاحظات المشرف بثقة.",
-    founderTitle: "خلفية المرشد",
-    founderBio:
-      "أضف هنا الخلفية الأكاديمية الموثّقة للمرشد، ومجال التخصص، وخبرة الإرشاد. لا نفترض أي مؤهلات أو انتماءات.",
-    ethics: "إرشاد وتوجيه بالكامل — بلا كتابة بديلة",
+    heading: "من نحن",
+    tagline: "أكثر من خمس سنوات من إرشاد بحثي موثوق لطلاب العالم.",
+    p1:
+      "يدعم Hallmark Scholars طلبة الماجستير والدكتوراه منذ أكثر من خمس سنوات. نساعد الباحثين على تلبية متطلبات الجامعات في المملكة المتحدة والولايات المتحدة وكندا وأستراليا وغيرها عبر استشارة فردية واضحة بلا قوالب جاهزة أو مختصرات.",
+    p2:
+      "يضم فريقنا خبراء دكتوراه دوليين من مجالات بحثية متعددة. تعمل مع مختصين يفهمون تخصصك، فكل جلسة تعالج مشكلات حقيقية في مشروعك: التصميم، التحليل، الكتابة، الأخلاقيات، وملاحظات المشرف.",
+    teamTitle: "فريق يخدم احتياجاتك",
+    teamBio:
+      "نصمم خدماتنا حسب مرحلتك في الدرجة من جلسة وضوح واحدة إلى إرشاد مستمر عبر المراحل. أنت توضح احتياجك؛ نربطك بالخبير المناسب وخطة تناسب جدولك ومعايير جامعتك.",
+    teamHighlight:
+      "مرشدون دكتوراه دوليون من تخصصات متعددة استشارة وخدمات مبنية على احتياجات بحثك.",
   },
   testimonials: {
-    heading: "شهادات الطلبة",
-    placeholder:
-      "يظهر هذا القسم في النسخة النهائية فقط بعد إضافة شهادات موثّقة من الطلبة.",
-    badge: "قريبًا",
+    heading: "ماذا يقول الباحثون",
+    sub: "آراء من طلبة ماجستير ودكتوراه من الشرق الأوسط وآسيا وغيرها يدرسون دوليًا.",
+    items: [
+      {
+        quote:
+          "ساعدتني جلسات المنهجية على مواءمة مقترحي مع متطلبات الأخلاقيات في المملكة المتحدة. قال مشرفي إن الفصل المُنقَّح هو الأوضح حتى الآن.",
+        name: "نورة الحربي",
+        program: "دكتوراه · تمريض",
+      },
+      {
+        quote:
+          "كنت عالقًا في مراجعة الأدبيات. مرشّد في تخصصي قسّم الفصل إلى أهداف أسبوعية أنجزها فعلًا قبل موعدي في كندا.",
+        name: "عمر فاروق",
+        program: "ماجستير · تحليلات الأعمال",
+      },
+      {
+        quote:
+          "كطالبة عربية في أستراليا أردت إرشادًا لا كتابة بديلة. علّموني كيف أرد على ملاحظات المُمتحن بأسلوبي الخاص.",
+        name: "فاطمة الزهراء",
+        program: "دكتوراه · تربية",
+      },
+      {
+        quote:
+          "المساعدة في SPSS وتفسير النتائج قبل المناقشة كانت فارقة. الإحصاء المعقّد أصبح مفهومًا لرسالة الصحة العامة.",
+        name: "عائشة رحمن",
+        program: "ماجستير · صحة عامة",
+      },
+      {
+        quote:
+          "معايير الدكتوراه البريطانية كانت جديدة عليّ. جلسات الوضوح المنتظمة جعلت مراحلي واقعية واجتماعات المشرف مركّزة.",
+        name: "يوسف إبراهيم",
+        program: "دكتوراه · علوم الحاسوب",
+      },
+      {
+        quote:
+          "الجلسات عبر المناطق الزمنية كانت مرنة. تعلّمت بناء الحجة لمجلس أمريكي مع الإبقاء على صوتي الأكاديمي.",
+        name: "بريا مينون",
+        program: "ماجستير · أبحاث سريرية",
+      },
+      {
+        quote:
+          "فهم المرشدون السياق الإقليمي والإطار الأكاديمي الغربي أخيرًا ربط الفصل النظري ميدانيّاتي بالأدبيات.",
+        name: "ليلى منصور",
+        program: "دكتوراه · علم اجتماع",
+      },
+    ],
   },
   faq: {
     heading: "الأسئلة الشائعة",
     sub: "إجابات واضحة عن آلية الإرشاد وما يمكن توقعه.",
     items: [
       {
+        q: "ما هو Hallmark Scholars؟",
+        a: "خدمة إرشاد بحثي عبر الإنترنت لطلبة البكالوريوس والماجستير والدكتوراه. مرشدون حاصلون على دكتوراه دولية يدربونك في الإحصاء وتصميم الدراسة وفصول الرسالة والمراجعات المنهجية والنشر وأنت تبقى المؤلف.",
+      },
+      {
         q: "هل الجلسة الأولى مجانية فعلًا؟",
-        a: "نعم. جلسة الوضوح الأولى مدتها 30 دقيقة مجانية تمامًا ودون التزام. نستخدمها لفهم مرحلة بحثك وتحديد العقبات ورسم الخطوات التالية.",
+        a: "نعم. جلسة الوضوح الأولى مدتها 20 دقيقة مجانية تمامًا ودون التزام. نستخدمها لفهم مرحلة بحثك وتحديد العقبات ورسم الخطوات التالية.",
       },
       {
         q: "هل تكتبون رسالتي أو بحثي؟",
-        a: "لا. نحن نرشد ونوجّه؛ كل العمل يبقى لك.",
+        a: "لا. كتابة رسالة ليقدمها شخص آخر مخالفة أكاديمية. نحن نرشد ونعلّم ونعطي ملاحظات على مسوداتك حتى تكتب العمل وتدافع عنه.",
       },
       {
-        q: "ما التخصصات التي تدعمونها؟",
-        a: "ندعم طلبة الماجستير والدكتوراه في العلوم الاجتماعية وإدارة الأعمال والتربية والهندسة والعلوم الصحية والحوسبة—خصوصًا تصميم البحث وتركيب الأدبيات والتحليل الكمي والنوعي.",
+        q: "هل تقدّمون تدريبًا أم إرشاد مشروع فقط؟",
+        a: "كلاهما. يمكنك حجز تدريب فردي في SPSS وSTATA وR وEndNote والتحليل التلوي والكتابة، أو العمل معنا كمرشدين على تحليلك وفصولك.",
+      },
+      {
+        q: "أي برامج تستخدمون؟",
+        a: "SPSS وSTATA وR للعمل الكمي، وRevMan للتحليل التلوي، وNVivo للبيانات النوعية، وAMOS/SmartPLS عند الحاجة، وG*Power لحجم العينة، وEndNote أو Zotero للمراجع. نختار الأداة وفق دراستك وجامعتك.",
+      },
+      {
+        q: "ما المستويات والتخصصات التي تدعمونها؟",
+        a: "من البكالوريوس إلى الدكتوراه. تشمل المجالات العلوم الصحية والوبائيات والتربية وإدارة الأعمال وعلم النفس والعلوم الاجتماعية وبرامج كمية أو مختلطة أخرى.",
       },
       {
         q: "كيف تتم الجلسات؟",
-        a: "كل الجلسات مباشرة وفردية عبر Google Meet بالإنجليزية أو العربية. تشارك مسودتك الحالية أو ملاحظات المشرف أو مجموعة البيانات مسبقًا، ونعمل عليها معًا خطوة بخطوة.",
+        a: "كل الجلسات مباشرة وفردية عبر Google Meet بالإنجليزية أو العربية. تشارك مسودتك أو ملاحظات المشرف أو بيانات منزوعة الهوية مسبقًا، ونعمل عليها معًا خطوة بخطوة.",
       },
       {
         q: "ما المناطق الزمنية التي تغطونها؟",
-        a: "نوفر جدولة مرنة عبر توقيت الخليج (AST/GST) وكذلك جداول جامعات المملكة المتحدة والولايات المتحدة وكندا وأستراليا.",
+        a: "جدولة مرنة عبر توقيت الخليج وكذلك جداول جامعات المملكة المتحدة والولايات المتحدة وكندا وأستراليا وغيرها. الإرشاد عبر الإنترنت بالكامل.",
       },
       {
         q: "هل ما أشاركه يبقى سريًا؟",
-        a: "نعم. كل ما تشاركه—المقترحات والمسودات ومجموعات البيانات وملاحظات المشرف—يُحفظ بسرية تامة ولا يُشارك أو يُعاد استخدامه.",
+        a: "نعم. موضوعك والمقترحات والمسودات والبيانات وهويتك تبقى بيننا فقط. لا نشارك عمل أحد ولا نعيد استخدامه.",
+      },
+      {
+        q: "ما سرعة الإنجاز؟",
+        a: "نرد بسرعة ونتفق على جدول واقعي قبل الالتزام. خطط التحليل البسيطة قد تمضي في أيام؛ المراجعات المنهجية تحتاج وقتًا أطول. المواعيد العاجلة ممكنة أحيانًا وسنكون صادقين بشأن ما يمكن تحقيقه.",
+      },
+      {
+        q: "كم التكلفة وهل تتوفر مراجعات؟",
+        a: "السعر يعتمد على النطاق. تحصل على خطة واضحة بعد جلسة الوضوح المجانية دون مفاجآت. الجلسات اللاحقة تغطي ملاحظات المشرف حتى يصبح العمل جاهزًا للتقديم.",
       },
     ],
   },

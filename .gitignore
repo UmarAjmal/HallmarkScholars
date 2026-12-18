@@ -18,7 +18,7 @@
 # production
 /build
 
-# env (secrets — use .env.example as template)
+# env (secrets use .env.example as template)
 .env
 .env*.local
 
@@ -46,3 +46,4 @@ Thumbs.db
 
 # local boot / dev helpers (do not commit)
 _boot_started.flag
+_git_agent*

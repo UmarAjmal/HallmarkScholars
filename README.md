@@ -21,7 +21,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `NEXT_PUBLIC_SITE_URL` | Recommended | Public site URL (no trailing slash) |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical public URL: `https://hallmarkscholars.com` (no trailing slash). Used in sitemap, canonicals, and `llms.txt`. |
 | `NEXT_PUBLIC_SITE_NAME` | Optional | Display name |
 | `NEXT_PUBLIC_CALENDLY_URL` | Recommended | Booking link |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional | Footer contact |

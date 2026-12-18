@@ -1,4 +1,4 @@
-﻿# Hallmark Scholars — restart Next.js dev server (run in PowerShell / Windows Terminal)
+﻿# Hallmark Scholars restart Next.js dev server (run in PowerShell / Windows Terminal)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
