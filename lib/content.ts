@@ -102,6 +102,8 @@ export type Content = {
     send: string;
     greeting: string;
     thinking: string;
+    writing: string;
+    planning: string;
     error: string;
     suggestions: string[];
   };
@@ -429,7 +431,9 @@ const en: Content = {
     send: "Send",
     greeting:
       "Hello — I’m the Hallmark Scholars advisor. Tell me where you’re stuck (methodology, SPSS/STATA/R, a thesis chapter, supervisor comments, or publication) and I’ll match you to the right mentoring, then show you how to start with a free 20-minute clarity session.",
-    thinking: "Finding the right next step…",
+    thinking: "Connecting…",
+    writing: "Writing…",
+    planning: "Planning the pitch…",
     error: "I couldn’t reply just then. WhatsApp us or book a free session and a mentor will pick this up.",
     suggestions: [
       "Which service do I need?",
@@ -749,7 +753,9 @@ const ar: Content = {
     send: "إرسال",
     greeting:
       "مرحباً — أنا مستشار Hallmark Scholars. أخبرني أين تواجه صعوبة (المنهجية، SPSS/STATA/R، فصل من الرسالة، ملاحظات المشرف، أو النشر) وسأوجّهك للإرشاد المناسب وكيف تبدأ بجلسة وضوح مجانية مدتها 20 دقيقة.",
-    thinking: "أبحث عن الخطوة الأنسب…",
+    thinking: "جارٍ الاتصال…",
+    writing: "جارٍ الكتابة…",
+    planning: "جارٍ تجهيز الرد…",
     error: "تعذّر الرد الآن. راسلنا على واتساب أو احجز جلسة مجانية ليتابع معك المرشد.",
     suggestions: [
       "أي خدمة أحتاج؟",

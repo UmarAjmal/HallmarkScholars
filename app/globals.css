@@ -142,6 +142,52 @@
     font-family: var(--font-arabic);
   }
 
+  .agent-md p {
+    margin: 0 0 0.5rem;
+  }
+
+  .agent-md p:last-child,
+  .agent-md ul:last-child,
+  .agent-md ol:last-child {
+    margin-bottom: 0;
+  }
+
+  .agent-md ul,
+  .agent-md ol {
+    margin: 0.2rem 0 0.55rem;
+    padding-inline-start: 1.15rem;
+  }
+
+  .agent-md li {
+    margin: 0.12rem 0;
+  }
+
+  .agent-md a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .agent-md strong {
+    font-weight: 600;
+  }
+
+  .agent-caret {
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    margin-inline-start: 3px;
+    vertical-align: -0.1em;
+    background: var(--color-primary);
+    animation: agent-caret 0.9s step-end infinite;
+  }
+
+  @keyframes agent-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+
   html[lang="ar"] .font-display,
   html[lang="ar"] .font-headline,
   html[lang="ar"] .font-title,

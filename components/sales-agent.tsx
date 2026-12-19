@@ -2,10 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MessageCircle, Send, Sparkles, X } from "lucide-react";
+import { AgentMarkdown } from "@/components/agent-markdown";
 import { useLanguage } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-type ChatLine = { role: "user" | "assistant"; content: string };
+type ChatLine = {
+  role: "user" | "assistant";
+  content: string;
+  thought?: string;
+  streaming?: boolean;
+};
+
+type StreamStatus = "thinking" | "planning" | "writing" | null;
 
 export function SalesAgent() {
   const { t, lang } = useLanguage();
@@ -13,8 +21,10 @@ export function SalesAgent() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
+  const [status, setStatus] = useState<StreamStatus>(null);
   const [messages, setMessages] = useState<ChatLine[]>([{ role: "assistant", content: a.greeting }]);
   const listRef = useRef<HTMLDivElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     setMessages([{ role: "assistant", content: a.greeting }]);
@@ -22,37 +32,147 @@ export function SalesAgent() {
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, pending, open]);
+  }, [messages, pending, status, open]);
+
+  function patchLastAssistant(update: Partial<ChatLine>) {
+    setMessages((current) => {
+      const copy = [...current];
+      const last = copy[copy.length - 1];
+      if (!last || last.role !== "assistant") return current;
+      copy[copy.length - 1] = { ...last, ...update };
+      return copy;
+    });
+  }
 
   async function send(text: string) {
     const content = text.trim();
     if (!content || pending) return;
 
-    const next: ChatLine[] = [...messages, { role: "user", content }];
-    setMessages(next);
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    const history: ChatLine[] = [...messages, { role: "user", content }];
+    setMessages([...history, { role: "assistant", content: "", thought: "", streaming: true }]);
     setInput("");
     setPending(true);
+    setStatus("thinking");
+
+    const payload = history
+      .filter((line, index) => !(index === 0 && line.role === "assistant"))
+      .map(({ role, content: body }) => ({ role, content: body }));
 
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang, messages: next }),
+        headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+        body: JSON.stringify({ lang, messages: payload }),
+        signal: controller.signal,
       });
-      const data = (await response.json()) as { reply?: string };
-      setMessages([...next, { role: "assistant", content: data.reply?.trim() || a.error }]);
+
+      if (!response.ok || !response.body) {
+        throw new Error("bad response");
+      }
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let eventName = "message";
+
+      const consume = (raw: string) => {
+        const lines = raw.split("\n");
+        let dataLines: string[] = [];
+        for (const line of lines) {
+          if (line.startsWith("event:")) {
+            eventName = line.slice(6).trim();
+          } else if (line.startsWith("data:")) {
+            dataLines.push(line.slice(5).trim());
+          }
+        }
+        if (!dataLines.length) return;
+        let data: unknown = dataLines.join("\n");
+        try {
+          data = JSON.parse(String(data));
+        } catch {
+          /* keep string */
+        }
+
+        if (eventName === "status") {
+          const value = String(data);
+          if (value === "thinking" || value === "writing" || value === "planning") setStatus(value);
+          return;
+        }
+        if (eventName === "thought") {
+          setStatus("planning");
+          setMessages((current) => {
+            const copy = [...current];
+            const lastLine = copy[copy.length - 1];
+            if (!lastLine || lastLine.role !== "assistant") return current;
+            copy[copy.length - 1] = {
+              ...lastLine,
+              thought: `${lastLine.thought ?? ""}${String(data)}`.slice(-1200),
+            };
+            return copy;
+          });
+          return;
+        }
+        if (eventName === "token") {
+          setStatus("writing");
+          setMessages((current) => {
+            const copy = [...current];
+            const last = copy[copy.length - 1];
+            if (!last || last.role !== "assistant") return current;
+            copy[copy.length - 1] = {
+              ...last,
+              content: `${last.content}${String(data)}`,
+              streaming: true,
+            };
+            return copy;
+          });
+        }
+      };
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const blocks = buffer.split("\n\n");
+        buffer = blocks.pop() ?? "";
+        for (const block of blocks) consume(block);
+      }
+      if (buffer.trim()) consume(buffer);
+
+      setMessages((current) => {
+        const copy = [...current];
+        const last = copy[copy.length - 1];
+        if (last?.role === "assistant") {
+          copy[copy.length - 1] = {
+            ...last,
+            content: last.content.trim() || a.error,
+            streaming: false,
+          };
+        }
+        return copy;
+      });
     } catch {
-      setMessages([...next, { role: "assistant", content: a.error }]);
+      if (!controller.signal.aborted) {
+        patchLastAssistant({ content: a.error, streaming: false });
+      }
     } finally {
       setPending(false);
+      setStatus(null);
     }
   }
+
+  const last = messages[messages.length - 1];
+  const statusLabel =
+    status === "writing" ? a.writing : status === "planning" ? a.planning : status === "thinking" ? a.thinking : null;
 
   return (
     <div className="pointer-events-none fixed end-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[70] sm:end-5">
       {open ? (
         <section
-          className="pointer-events-auto mb-3 flex h-[min(32rem,78dvh)] w-[min(calc(100vw-1.5rem),22.5rem)] flex-col overflow-hidden rounded-2xl border border-outline-subtle bg-surface shadow-[0_18px_50px_-24px_rgba(29,78,216,0.45)]"
+          className="pointer-events-auto mb-3 flex h-[min(34rem,80dvh)] w-[min(calc(100vw-1.5rem),24rem)] flex-col overflow-hidden rounded-2xl border border-outline-subtle bg-surface shadow-[0_18px_50px_-24px_rgba(29,78,216,0.45)]"
           aria-label={a.title}
         >
           <header className="flex items-center gap-3 bg-primary px-4 py-3 text-on-primary">
@@ -75,19 +195,28 @@ export function SalesAgent() {
 
           <div ref={listRef} className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto bg-surface-subtle px-3 py-3">
             {messages.map((line, index) => (
-              <p
+              <div
                 key={`${line.role}-${index}`}
                 className={
                   line.role === "user"
                     ? "ms-8 whitespace-pre-wrap rounded-2xl bg-primary px-3 py-2 font-body text-body-sm text-on-primary"
-                    : "me-6 whitespace-pre-wrap rounded-2xl border border-outline-subtle bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
+                    : "me-4 rounded-2xl border border-outline-subtle bg-surface px-3 py-2"
                 }
               >
-                {line.content}
-              </p>
+                {line.role === "assistant" && line.thought ? (
+                  <p className="mb-2 border-s-2 border-primary/30 ps-2 font-body text-label-sm text-on-surface-secondary">
+                    {line.thought}
+                  </p>
+                ) : null}
+                {line.role === "user" ? (
+                  line.content
+                ) : (
+                  <AgentMarkdown text={line.content} streaming={Boolean(line.streaming)} />
+                )}
+              </div>
             ))}
-            {pending ? (
-              <p className="font-label text-label-sm text-on-surface-secondary">{a.thinking}</p>
+            {pending && statusLabel && !(last?.role === "assistant" && last.content) ? (
+              <p className="font-label text-label-sm text-on-surface-secondary">{statusLabel}</p>
             ) : null}
           </div>
 
@@ -97,7 +226,8 @@ export function SalesAgent() {
                 key={suggestion}
                 type="button"
                 onClick={() => send(suggestion)}
-                className="cursor-pointer rounded-full border border-outline-subtle px-2.5 py-1 font-label text-label-sm text-on-surface-secondary hover:border-primary/40 hover:text-primary"
+                disabled={pending}
+                className="cursor-pointer rounded-full border border-outline-subtle px-2.5 py-1 font-label text-label-sm text-on-surface-secondary hover:border-primary/40 hover:text-primary disabled:opacity-50"
               >
                 {suggestion}
               </button>
@@ -122,7 +252,7 @@ export function SalesAgent() {
               placeholder={a.placeholder}
               className="min-h-10 max-h-24 flex-1 resize-none rounded-lg border border-outline-subtle bg-surface-subtle px-3 py-2 font-body text-body-sm text-on-surface outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
               onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey) {
+                if (event.key === "Enter" && event.shiftKey === false) {
                   event.preventDefault();
                   void send(input);
                 }
