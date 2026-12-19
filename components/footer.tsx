@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Instagram, MessageCircle } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { ContactActions } from "@/components/contact-actions";
 import { site } from "@/lib/site";
@@ -51,7 +52,37 @@ export function Footer() {
 
           <div className="flex flex-col gap-3 md:col-span-4">
             <span className="font-label text-label-sm text-on-surface">{t.footer.connect}</span>
-            <p className="font-body text-body-sm text-on-surface-secondary">{site.whatsappPhone}</p>
+            <div className="flex flex-col gap-2">
+              <a
+                href={site.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-body text-body-sm text-on-surface-secondary hover:text-on-surface"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-emerald-accent" strokeWidth={1.75} aria-hidden />
+                {site.whatsappPhone}
+              </a>
+              <a
+                href={site.whatsapp2}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-body text-body-sm text-on-surface-secondary hover:text-on-surface"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-emerald-accent" strokeWidth={1.75} aria-hidden />
+                {site.whatsappPhone2}
+              </a>
+              {site.instagram ? (
+                <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-body text-body-sm text-on-surface-secondary hover:text-on-surface"
+                >
+                  <Instagram className="h-4 w-4 shrink-0 text-primary" strokeWidth={1.75} aria-hidden />
+                  {t.footer.instagram}
+                </a>
+              ) : null}
+            </div>
             <ContactActions
               variant="outline"
               whatsappVariant="primary"

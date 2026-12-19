@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import Script from "next/script";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
+import { SalesAgent } from "@/components/sales-agent";
 import { TopAlert } from "@/components/top-alert";
 import { Providers } from "@/components/providers";
 import { JsonLd } from "@/components/json-ld";
@@ -113,6 +114,7 @@ export default function RootLayout({
             <Header />
             {children}
             <Footer />
+            <SalesAgent />
           </div>
         </Providers>
       </body>

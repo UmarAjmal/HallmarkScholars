@@ -22,10 +22,16 @@ export const site = {
     "https://calendly.com/hallmarkscholars/free-20-minute-research-clarity-session",
   email: optional(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
   linkedin: optional(process.env.NEXT_PUBLIC_LINKEDIN_URL),
-  instagram: optional(process.env.NEXT_PUBLIC_INSTAGRAM_URL),
+  instagram:
+    optional(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ||
+    "https://www.instagram.com/hallmarkscholars",
   x: optional(process.env.NEXT_PUBLIC_X_URL),
   whatsappPhone: "03263392082",
   whatsapp:
     optional(process.env.NEXT_PUBLIC_WHATSAPP_URL) ||
     "https://wa.me/923263392082",
+  whatsappPhone2: "03053401131",
+  whatsapp2:
+    optional(process.env.NEXT_PUBLIC_WHATSAPP_URL_2) ||
+    "https://wa.me/923053401131",
 } as const;
