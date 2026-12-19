@@ -81,7 +81,7 @@ export function SalesAgent() {
 
       const consume = (raw: string) => {
         const lines = raw.split("\n");
-        let dataLines: string[] = [];
+        const dataLines: string[] = [];
         for (const line of lines) {
           if (line.startsWith("event:")) {
             eventName = line.slice(6).trim();

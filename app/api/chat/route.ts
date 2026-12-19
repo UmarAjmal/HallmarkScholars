@@ -1,4 +1,5 @@
-import { answerFromKnowledge, buildAgentSystemPrompt } from "@/lib/agent-knowledge";
+import { answerFromKnowledge } from "@/lib/agent-knowledge";
+import { buildAgentSystemPrompt, formatRetrievedContext, retrieveChunks, wrapUserTurn } from "@/lib/agent-rag";
 import type { Lang } from "@/lib/content";
 
 export const runtime = "nodejs";
@@ -22,10 +23,13 @@ function geminiConfig() {
   };
 }
 
-function toGeminiContents(messages: ChatMessage[]): GeminiContent[] {
-  const cleaned = messages.filter((message, index) => !(index === 0 && message.role === "assistant"));
-  const list = cleaned.length ? cleaned : messages;
-  return list.map((message) => ({
+function toGeminiContents(messages: ChatMessage[], lastUserWrapped: string): GeminiContent[] {
+  const prior = messages.slice(0, -1).map((message) => ({
+    role: message.role,
+    content: message.role === "assistant" ? message.content.slice(0, 500) : message.content.slice(0, 400),
+  }));
+  const turns = [...prior, { role: "user" as const, content: lastUserWrapped }];
+  return turns.map((message) => ({
     role: message.role === "assistant" ? "model" : "user",
     parts: [{ text: message.content }],
   }));
@@ -39,13 +43,18 @@ function encodeUtf8(value: string) {
   return new TextEncoder().encode(value);
 }
 
-async function openGeminiStream(messages: ChatMessage[], lang: Lang, disableThinking: boolean) {
+async function openGeminiStream(
+  messages: ChatMessage[],
+  lang: Lang,
+  lastUserWrapped: string,
+  disableThinking: boolean,
+) {
   const config = geminiConfig();
   if (!config) return null;
 
   const generationConfig: Record<string, unknown> = {
     temperature: 0.45,
-    maxOutputTokens: 900,
+    maxOutputTokens: 700,
   };
   if (disableThinking) {
     generationConfig.thinkingConfig = { thinkingBudget: 0 };
@@ -62,7 +71,7 @@ async function openGeminiStream(messages: ChatMessage[], lang: Lang, disableThin
       systemInstruction: {
         parts: [{ text: buildAgentSystemPrompt(lang) }],
       },
-      contents: toGeminiContents(messages),
+      contents: toGeminiContents(messages, lastUserWrapped),
       generationConfig,
     }),
     signal: AbortSignal.timeout(25000),
@@ -75,11 +84,12 @@ async function openGeminiStream(messages: ChatMessage[], lang: Lang, disableThin
 async function streamGemini(
   messages: ChatMessage[],
   lang: Lang,
+  lastUserWrapped: string,
   emit: (event: "thought" | "token", text: string) => void,
 ) {
-  let response = await openGeminiStream(messages, lang, true);
+  let response = await openGeminiStream(messages, lang, lastUserWrapped, true);
   if (!response) {
-    response = await openGeminiStream(messages, lang, false);
+    response = await openGeminiStream(messages, lang, lastUserWrapped, false);
   }
   if (!response?.body) return false;
 
@@ -138,7 +148,7 @@ export async function POST(request: Request) {
     .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
     .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 1800) }))
     .filter((m) => m.content)
-    .slice(-8);
+    .slice(-6);
 
   const lastUser = [...messages].reverse().find((m) => m.role === "user");
   if (!lastUser) {
@@ -152,9 +162,11 @@ export async function POST(request: Request) {
     async start(controller) {
       const emit = (chunk: string) => controller.enqueue(encodeUtf8(chunk));
       emit(sse("status", "thinking"));
+      const retrieved = retrieveChunks(lastUser.content, lang);
+      const lastUserWrapped = wrapUserTurn(lastUser.content, formatRetrievedContext(retrieved));
       try {
         let sawText = false;
-        const ok = await streamGemini(messages, lang, (event, text) => {
+        const ok = await streamGemini(messages, lang, lastUserWrapped, (event, text) => {
           if (event === "thought") {
             emit(sse("status", "planning"));
             emit(sse("thought", text));
